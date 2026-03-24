@@ -42,9 +42,16 @@ export const METRIC_LABELS: Record<MetricKey, { label: string; unit: string }> =
   battery:     { label: 'Battery',     unit: '%' },
 }
 
+type ThresholdConfig = {
+  co2:         { warning: number; alert: number }
+  temperature: { warning: number; alert: number }
+  humidity:    { warning: number; alert: number }
+  tvoc:        { warning: number; alert: number }
+}
+
 export function getSensorStatus(
   row: SensorData,
-  opts?: { thresholds?: typeof THRESHOLDS; offlineMinutes?: number },
+  opts?: { thresholds?: ThresholdConfig; offlineMinutes?: number },
 ): 'normal' | 'warning' | 'alert' | 'offline' {
   const t = opts?.thresholds ?? THRESHOLDS
   const offlineMs = (opts?.offlineMinutes ?? 60) * 60 * 1000

@@ -13,8 +13,10 @@ export const db = globalForDb.db ?? postgres(process.env.DATABASE_URL!, {
     // parses these as local time (SGT), making timestamps appear 8h in the past.
     // Append 'Z' to force UTC interpretation.
     timestamp_utc: {
-      from: [1114],
-      parse: (x: string) => new Date(x + 'Z'),
+      to:        1114,
+      from:      [1114],
+      serialize: (x: Date) => x.toISOString(),
+      parse:     (x: string) => new Date(x + 'Z'),
     },
   },
 })
