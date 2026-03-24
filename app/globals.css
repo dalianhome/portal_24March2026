@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Custom scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 5px; height: 5px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: #d4d4d8; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+.dark ::-webkit-scrollbar-thumb       { background: #3f3f46; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+
+/* ── Subtle dot-grid page background ──────────────────────────────────── */
+.dot-bg {
+  background-color: #f9fafb;
+  background-image: radial-gradient(circle, #e4e4e7 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.dark .dot-bg {
+  background-color: #09090b;
+  background-image: radial-gradient(circle, #27272a 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ── Card ring shadow (subtle depth without heavy border) ──────────────── */
+.card {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 0 0 1px rgb(0 0 0 / 0.04);
+}
+.dark .card {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+.card-hover:hover {
+  box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.dark .card-hover:hover {
+  box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+
+/* Prevent sticky header from covering section anchors */
+.scroll-section {
+  scroll-margin-top: 4rem;
+}
